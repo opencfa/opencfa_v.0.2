@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c1di554qevn43"]
+
+[ext_resource type="Script" uid="uid://cv5mh3cakc2ho" path="res://e_learn_ed/widgets/figure_study_studio/FigureStudyStudioPlayer.gd" id="1_script"]
+
+[node name="FigureStudyStudioPlayer" type="VBoxContainer" unique_id=354532675]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_script")

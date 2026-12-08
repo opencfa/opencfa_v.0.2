@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://bn6b80q25bhta"]
+
+[ext_resource type="Script" uid="uid://24s86u4kxudk" path="res://paint/paint_main.gd" id="1_5vw27"]
+[ext_resource type="Script" uid="uid://cfqiqxxdb0in8" path="res://paint/brushManager.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://oyhf3j603gv2" path="res://paint/brush1/brush_round1_d_0.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bs0gpt8ktrrx0" path="res://paint/vector-shape-circle-stamps-round-260nw-273559382_n_0.jpg" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://rabe3lj5lbb5" path="res://paint/brush_round1_black_s_0.png" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://cm7ane4mohkiv" path="res://paint/powder_paint/particle_brush2.gd" id="5_kek77"]
+[ext_resource type="Texture2D" uid="uid://bqqsh1akr6mp0" path="res://paint/powder_paint/chalk.png" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dfwdlg3vc0gsu" path="res://paint/powder_paint/kudukka..png" id="7_kek77"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_2h8vu"]
+resource_name = "testLine"
+diffuse_texture = ExtResource("3_7mycd")
+normal_texture = ExtResource("4_272bh")
+specular_texture = ExtResource("5_5vw27")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4c57u"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_efxa6"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+particle_flag_inherit_emitter_scale = true
+emission_shape_scale = Vector3(0.2, 0.2, 0.2)
+emission_shape = 1
+emission_sphere_radius = 1.0
+use_rotation_3d = true
+inherit_velocity_ratio = 0.271
+initial_velocity_min = 369.22998
+initial_velocity_max = 384.62
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+radial_velocity_min = 307.68997
+radial_velocity_max = 307.68997
+gravity = Vector3(0, 98, 0)
+radial_accel_min = 43.01
+radial_accel_max = 43.01
+damping_max = 39.247
+use_scale_3d = true
+scale_3d_min = Vector3(0.12, 0.12, 0.12)
+scale_3d_max = Vector3(1.565, 1.565, 1.565)
+scale_over_velocity_min = 285.32
+scale_over_velocity_max = 317.19998
+turbulence_noise_scale = 10.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[node name="Control" type="Control" unique_id=249658633]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Paint_main" type="Control" parent="." unique_id=1700003875]
+layout_mode = 1
+anchors_preset = 0
+script = ExtResource("1_5vw27")
+
+[node name="Window" type="Window" parent="Paint_main" unique_id=548572731]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(100, 600)
+
+[node name="Painter" type="VBoxContainer" parent="Paint_main/Window" unique_id=2133729221]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="Paint_main/Window/Painter" unique_id=494128157]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Color"
+
+[node name="ColorPickerforLight" type="ColorPickerButton" parent="Paint_main/Window/Painter" unique_id=177626010]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Color"
+
+[node name="OptionButton" type="OptionButton" parent="Paint_main/Window/Painter" unique_id=1937569100]
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Add"
+popup/item_0/id = 0
+popup/item_1/text = "Subtract"
+popup/item_1/id = 1
+popup/item_2/text = "Mix"
+popup/item_2/id = 2
+
+[node name="lightenergy" type="HSlider" parent="Paint_main/Window/Painter" unique_id=1986092256]
+layout_mode = 2
+max_value = 16.0
+step = 0.01
+
+[node name="Brushsize" type="HSlider" parent="Paint_main/Window/Painter" unique_id=396919995]
+layout_mode = 2
+min_value = 1.0
+max_value = 200.0
+step = 0.01
+value = 1.0
+
+[node name="MoveLightToggle" type="CheckButton" parent="Paint_main/Window/Painter" unique_id=1943776721]
+layout_mode = 2
+text = "Angle "
+
+[node name="OilBrush1Button" type="Button" parent="Paint_main/Window/Painter" unique_id=757292259]
+layout_mode = 2
+text = "OilBrsh"
+
+[node name="ParticleBrush1Button" type="Button" parent="Paint_main/Window/Painter" unique_id=1178715300]
+layout_mode = 2
+text = "PowderBrush"
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Paint_main" unique_id=1740383913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Paint_main/SubViewportContainer" unique_id=243741281]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="Node2D" type="Node2D" parent="Paint_main/SubViewportContainer/SubViewport" unique_id=1941795624]
+visible = false
+script = ExtResource("1_ig7tw")
+
+[node name="Line2D" type="Line2D" parent="Paint_main/SubViewportContainer/SubViewport/Node2D" unique_id=1471643180]
+visible = false
+position = Vector2(143, 211)
+points = PackedVector2Array(90, 390, 195, 338, 296, 329, 379.61798, 335.5484, 462, 342, 540.673, 340.27722, 599, 339, 759, 308, 902, 343)
+width = 100.0
+default_color = Color(0.7019608, 0.4627451, 0.16862746, 1)
+texture = SubResource("CanvasTexture_2h8vu")
+texture_mode = 1
+joint_mode = 1
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Paint_main/SubViewportContainer/SubViewport/Node2D" unique_id=2001162281]
+position = Vector2(273, 154)
+color = Color(0.12921524, 0.36852714, 0, 1)
+energy = 0.75
+shadow_enabled = true
+shadow_color = Color(0.05490196, 0.03529412, 0.078431375, 0)
+height = 0.07
+
+[node name="PowderBrush" type="Node2D" parent="Paint_main/SubViewportContainer/SubViewport" unique_id=442678679]
+visible = false
+script = ExtResource("5_kek77")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Paint_main/SubViewportContainer/SubViewport/PowderBrush" unique_id=1524025832]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_4c57u")
+amount = 10
+amount_ratio = 0.0542
+sub_emitter = NodePath(".")
+texture = ExtResource("6_5vw27")
+lifetime = 11.09
+interp_to_end = 0.416
+speed_scale = 0.0
+explosiveness = 1.0
+draw_order = 2
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_efxa6")
+
+[node name="ClearRect" type="ColorRect" parent="Paint_main/SubViewportContainer/SubViewport" unique_id=549573284]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.32172796, 0.32172796, 0.32172793, 1)
+
+[node name="Kudukka" type="Sprite2D" parent="Paint_main" unique_id=451018608]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_kek77")
+offset = Vector2(-1, -128)
+
+[connection signal="color_changed" from="Paint_main/Window/Painter/ColorPickerforLight" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_color_pickerfor_light_color_changed"]
+[connection signal="item_selected" from="Paint_main/Window/Painter/OptionButton" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_option_button_item_selected"]
+[connection signal="value_changed" from="Paint_main/Window/Painter/lightenergy" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_lightenergy_value_changed"]
+[connection signal="value_changed" from="Paint_main/Window/Painter/Brushsize" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_brushsize_value_changed"]
+[connection signal="toggled" from="Paint_main/Window/Painter/MoveLightToggle" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_move_light_toggle_toggled"]
+[connection signal="pressed" from="Paint_main/Window/Painter/OilBrush1Button" to="Paint_main" method="_on_oil_brush_1_button_pressed"]
+[connection signal="pressed" from="Paint_main/Window/Painter/ParticleBrush1Button" to="Paint_main" method="_on_particle_brush_1_button_pressed"]

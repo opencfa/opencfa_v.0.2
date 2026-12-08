@@ -1,0 +1,36 @@
+{
+	"audio_track": [
+		{
+			"duration": 5.0,
+			"file": "/home/tt/Music/song1001.ogg",
+			"text": "",
+			"text_effect": 1
+		},
+		{
+			"duration": 2.0,
+			"file": "/home/tt/Music/song1001.ogg",
+			"text": "",
+			"text_effect": 1
+		}
+	],
+	"effect_track": [
+		{
+			"duration": 5.0,
+			"effect_idx": 1
+		}
+	],
+	"video_track": [
+		{
+			"duration": 5.0,
+			"file": "/home/tt/Pictures/flowmap4/one1001.flowmap",
+			"text": "hello",
+			"text_effect": 0
+		},
+		{
+			"duration": 5.0,
+			"file": "/home/tt/PROJECTS/OPENCFA_REWORK_V01/SELECTED/WORKING_ON_THIS/long2x1.png",
+			"text": "hello",
+			"text_effect": 3
+		}
+	]
+}

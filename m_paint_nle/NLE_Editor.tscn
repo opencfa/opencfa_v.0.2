@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://bjxs50v6e56vw"]
+
+[ext_resource type="Script" uid="uid://fxw10f0682fx" path="res://m_paint_nle/nle_editor.gd" id="1_57f81"]
+[ext_resource type="Shader" uid="uid://dj2835k5v4770" path="res://m_paint_nle/shader/flow_advection.gdshader" id="1_w4jpy"]
+[ext_resource type="Script" uid="uid://cx1t004hds0x" path="res://m_paint_nle/track_container.gd" id="3_bubxe"]
+[ext_resource type="Shader" uid="uid://dixbcseuvd77l" path="res://m_paint_nle/shader/dome_projection.gdshader" id="3_wu3ej"]
+[ext_resource type="Script" uid="uid://dwdidhj3ubi5r" path="res://m_paint_nle/audio_track.gd" id="5_7xdu1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0wqd7"]
+shader = ExtResource("3_wu3ej")
+shader_parameter/rotation_degrees = -90.0
+shader_parameter/zoom = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_erhtc"]
+shader = ExtResource("1_w4jpy")
+shader_parameter/tilt_direction = Vector2(0, 1)
+shader_parameter/viscosity = 1.2
+shader_parameter/capillary_strength = 0.02
+shader_parameter/pigment_accumulation = 1.5
+shader_parameter/flow_scale = 0.15
+shader_parameter/cycle_speed = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h8vu"]
+
+[node name="MPainterNLE" type="ColorRect" unique_id=1610926695]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21950102, 0.21950102, 0.21950102, 1)
+
+[node name="EditorMain" type="VBoxContainer" parent="." unique_id=1583981650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99504876, 1.0110128)
+script = ExtResource("1_57f81")
+
+[node name="MainSplit" type="HSplitContainer" parent="EditorMain" unique_id=669373104]
+layout_mode = 2
+size_flags_vertical = 3
+split_offsets = PackedInt32Array(-176)
+split_offset = -176
+
+[node name="ProjectBin" type="VBoxContainer" parent="EditorMain/MainSplit" unique_id=1069679380]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="BinToolbar" type="HBoxContainer" parent="EditorMain/MainSplit/ProjectBin" unique_id=779093940]
+layout_mode = 2
+
+[node name="BtnAddToBin" type="Button" parent="EditorMain/MainSplit/ProjectBin/BinToolbar" unique_id=1009031908]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+ Add Files"
+
+[node name="BinScroll" type="ScrollContainer" parent="EditorMain/MainSplit/ProjectBin" unique_id=1017264248]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BinGrid" type="GridContainer" parent="EditorMain/MainSplit/ProjectBin/BinScroll" unique_id=1749927007]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+
+[node name="VBoxMain" type="VBoxContainer" parent="EditorMain/MainSplit" unique_id=2071699403]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PreviewPanel" type="ColorRect" parent="EditorMain/MainSplit/VBoxMain" unique_id=806139823]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.20871013, 0.20871016, 0.20871013, 1)
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel" unique_id=742865957]
+
+[node name="DomeLens" type="ColorRect" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel" unique_id=846579830]
+material = SubResource("ShaderMaterial_0wqd7")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="LensContainer" type="AspectRatioContainer" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel" unique_id=730278663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 2.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer" unique_id=34542587]
+layout_mode = 2
+stretch = true
+
+[node name="PlaybackViewport" type="SubViewport" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer" unique_id=48125417]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(800, 400)
+render_target_update_mode = 4
+
+[node name="DisplayRect" type="TextureRect" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=1002398085]
+material = SubResource("ShaderMaterial_erhtc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SceneHost" type="TextureRect" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=1029988770]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=325743709]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="OverlayText" type="Label" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport/Control" unique_id=1706397372]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=440396720]
+copy_mode = 2
+
+[node name="EffectHost" type="ColorRect" parent="EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=545621244]
+visible = false
+material = SubResource("ShaderMaterial_2h8vu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EditorMain" unique_id=277752482]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Toolbar" type="HBoxContainer" parent="EditorMain/VBoxContainer" unique_id=97772860]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="BtnPlay" type="Button" parent="EditorMain/VBoxContainer/Toolbar" unique_id=1845897584]
+layout_mode = 2
+text = "Play"
+
+[node name="BtnStop" type="Button" parent="EditorMain/VBoxContainer/Toolbar" unique_id=2057373660]
+layout_mode = 2
+text = "Stop"
+
+[node name="BtnAddClip" type="Button" parent="EditorMain/VBoxContainer/Toolbar" unique_id=1476751910]
+layout_mode = 2
+text = "AddClip"
+
+[node name="BtnAddAudio" type="Button" parent="EditorMain/VBoxContainer/Toolbar" unique_id=968841151]
+layout_mode = 2
+text = "AddAudio"
+
+[node name="BtnAddEffect" type="Button" parent="EditorMain/VBoxContainer/Toolbar" unique_id=462151270]
+layout_mode = 2
+text = "Add FX"
+
+[node name="BtnSaveTimeLine" type="Button" parent="EditorMain/VBoxContainer/Toolbar" unique_id=284516418]
+layout_mode = 2
+text = "SaveTimeline
+"
+
+[node name="BtnLoadTimeline" type="Button" parent="EditorMain/VBoxContainer/Toolbar" unique_id=1384051498]
+layout_mode = 2
+text = "LoadTimeline"
+
+[node name="ToggleMaximize" type="CheckButton" parent="EditorMain/VBoxContainer/Toolbar" unique_id=1898141789]
+layout_mode = 2
+text = "Maximize on Play"
+
+[node name="ToggleDom" type="CheckButton" parent="EditorMain/VBoxContainer/Toolbar" unique_id=882694673]
+layout_mode = 2
+text = "Dome Output"
+
+[node name="LblTotalDuration" type="Label" parent="EditorMain/VBoxContainer/Toolbar" unique_id=474764947]
+layout_mode = 2
+
+[node name="TimelineScroll" type="ScrollContainer" parent="EditorMain/VBoxContainer" unique_id=361434284]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TrackVBox" type="VBoxContainer" parent="EditorMain/VBoxContainer/TimelineScroll" unique_id=637221145]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VideoTrack" type="HBoxContainer" parent="EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=204631425]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("3_bubxe")
+
+[node name="HSeparator" type="HSeparator" parent="EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=1228847536]
+layout_mode = 2
+
+[node name="AudioTrack" type="HBoxContainer" parent="EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=1427489643]
+layout_mode = 2
+script = ExtResource("5_7xdu1")
+
+[node name="HSeparator2" type="HSeparator" parent="EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=1536293349]
+layout_mode = 2
+
+[node name="EffectTrack" type="HBoxContainer" parent="EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=1616903460]
+layout_mode = 2
+
+[node name="FileName" type="Label" parent="EditorMain" unique_id=633803485]
+visible = false
+layout_mode = 2
+
+[node name="FileDialog" type="FileDialog" parent="EditorMain" unique_id=457052212]
+title = "Open a File"
+file_mode = 0
+access = 2
+
+[node name="PlaybackTimer" type="Timer" parent="EditorMain" unique_id=578395687]
+one_shot = true

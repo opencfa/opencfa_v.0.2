@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=4]
+
+[ext_resource type="Script" path="res://e_learn_ed/widgets/image/ImagePlayer.gd" id="1_img_pl"]
+
+[node name="ImagePlayer" type="VBoxContainer"]
+script = ExtResource("1_img_pl")

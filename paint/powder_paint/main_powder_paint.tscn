@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://dc8vxnfqboa4u"]
+
+[ext_resource type="Script" path="res://powder_paint/particle_brush.gd" id="1_0w47r"]
+[ext_resource type="Texture2D" path="res://powder_paint/chalk.png" id="2_1pwqt"]
+[ext_resource type="Texture2D" path="res://powder_paint/kudukka..png" id="3_jtcow"]
+[ext_resource type="Script" path="res://powder_paint/too_window_temp.gd" id="4_1pwqt"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_00rmj"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8rsfu"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+particle_flag_inherit_emitter_scale = true
+emission_shape_scale = Vector3(0.2, 0.2, 0.2)
+emission_shape = 1
+emission_sphere_radius = 1.0
+use_rotation_3d = true
+inherit_velocity_ratio = 0.271
+initial_velocity_min = 369.22998
+initial_velocity_max = 384.62
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+radial_velocity_min = 307.68997
+radial_velocity_max = 307.68997
+gravity = Vector3(0, 98, 0)
+radial_accel_min = 43.01
+radial_accel_max = 43.01
+damping_max = 39.247
+use_scale_3d = true
+scale_3d_min = Vector3(0.12, 0.12, 0.12)
+scale_3d_max = Vector3(1.565, 1.565, 1.565)
+scale_over_velocity_min = 285.32
+scale_over_velocity_max = 317.19998
+turbulence_noise_scale = 10.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[node name="powder_paint_main" type="Control" unique_id=1777280375]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ParticleBrush" type="Node2D" parent="." unique_id=1933494974]
+script = ExtResource("1_0w47r")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ParticleBrush" unique_id=1696194815]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="ParticleBrush/CanvasLayer" unique_id=636478952]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="ParticleBrush/CanvasLayer/SubViewportContainer" unique_id=425980951]
+transparent_bg = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+size = Vector2i(1152, 648)
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="ParticleBrush/CanvasLayer/SubViewportContainer/SubViewport" unique_id=477727617]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_00rmj")
+amount = 10
+amount_ratio = 0.0542
+sub_emitter = NodePath(".")
+texture = ExtResource("2_1pwqt")
+lifetime = 11.09
+interp_to_end = 0.416
+speed_scale = 0.0
+explosiveness = 1.0
+draw_order = 2
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_8rsfu")
+
+[node name="Kudukka" type="Sprite2D" parent="ParticleBrush/CanvasLayer" unique_id=451285767]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_jtcow")
+offset = Vector2(-1, -128)
+
+[node name="Window" type="Window" parent="." unique_id=1619936427]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(200, 300)
+script = ExtResource("4_1pwqt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window" unique_id=75533776]
+offset_right = 171.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxColor" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=1409371324]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Label2" type="Label" parent="Window/VBoxContainer/HBoxColor" unique_id=1571682981]
+layout_mode = 2
+text = "Trails"
+
+[node name="CheckButton" type="CheckButton" parent="Window/VBoxContainer/HBoxColor" unique_id=204781469]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Window/VBoxContainer/HBoxColor" unique_id=1908665811]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Color"
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="Window/VBoxContainer/HBoxColor" unique_id=1188584630]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "col"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=1144138761]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="Window/VBoxContainer/HBoxContainer2" unique_id=1896006006]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 0.1
+max_value = 10.0
+step = 0.2
+value = 1.1
+
+[node name="Label" type="Label" parent="Window/VBoxContainer/HBoxContainer2" unique_id=2120843103]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "BrushSize"
+
+[node name="HBoxAmount" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=1199792098]
+layout_mode = 2
+
+[node name="AmountSlide" type="HSlider" parent="Window/VBoxContainer/HBoxAmount" unique_id=1968160531]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 1.0
+max_value = 1000.0
+value = 4.0
+
+[node name="Label" type="Label" parent="Window/VBoxContainer/HBoxAmount" unique_id=547177722]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Amount"
+
+[node name="HBoxSpeed" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=1807849864]
+layout_mode = 2
+
+[node name="SpeedScale" type="HSlider" parent="Window/VBoxContainer/HBoxSpeed" unique_id=1747016305]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 1.0
+max_value = 64.0
+value = 4.0
+
+[node name="Label" type="Label" parent="Window/VBoxContainer/HBoxSpeed" unique_id=797268623]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Speed*"
+
+[node name="HBoxExplosion" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=509099884]
+layout_mode = 2
+
+[node name="ExplosionHslide" type="HSlider" parent="Window/VBoxContainer/HBoxExplosion" unique_id=1190257305]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Label" type="Label" parent="Window/VBoxContainer/HBoxExplosion" unique_id=1272032097]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Explos"
+
+[node name="HBoxRandomness" type="HBoxContainer" parent="Window/VBoxContainer" unique_id=2104756199]
+layout_mode = 2
+
+[node name="RandomnessHslide" type="HSlider" parent="Window/VBoxContainer/HBoxRandomness" unique_id=1137952940]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Label" type="Label" parent="Window/VBoxContainer/HBoxRandomness" unique_id=1519067810]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Random"
+
+[node name="Label" type="Label" parent="Window" unique_id=114191089]
+visible = false
+offset_top = 170.0
+offset_right = 1.0
+offset_bottom = 349.0
+text = "Change environment hdr  blend mode for color"
+autowrap_mode = 2
+
+[connection signal="toggled" from="Window/VBoxContainer/HBoxColor/CheckButton" to="ParticleBrush" method="_on_check_button_toggled"]
+[connection signal="color_changed" from="Window/VBoxContainer/HBoxColor/ColorPickerButton" to="ParticleBrush" method="_on_color_picker_button_color_changed"]
+[connection signal="value_changed" from="Window/VBoxContainer/HBoxContainer2/HSlider" to="ParticleBrush" method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="Window/VBoxContainer/HBoxAmount/AmountSlide" to="ParticleBrush" method="_on_amount_slide_value_changed"]
+[connection signal="value_changed" from="Window/VBoxContainer/HBoxSpeed/SpeedScale" to="ParticleBrush" method="_on_speed_scale_value_changed"]
+[connection signal="value_changed" from="Window/VBoxContainer/HBoxExplosion/ExplosionHslide" to="ParticleBrush" method="_on_explosion_hslide_value_changed"]
+[connection signal="value_changed" from="Window/VBoxContainer/HBoxRandomness/RandomnessHslide" to="ParticleBrush" method="_on_randomness_hslide_value_changed"]

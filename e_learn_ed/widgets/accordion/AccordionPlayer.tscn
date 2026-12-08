@@ -1,0 +1,6 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" uid="uid://des6sq7v28snv" path="res://e_learn_ed/widgets/accordion/AccordionPlayer.gd" id="1_acc_pl"]
+
+[node name="AccordionPlayer" type="VBoxContainer"]
+script = ExtResource("1_acc_pl")

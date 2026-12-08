@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://8c2kk1ece6c5"]
+
+[ext_resource type="Script" uid="uid://dfjwova1xx1y3" path="res://flowmap_node.gd" id="1_74x5s"]
+
+[node name="FlowmapNode" type="GraphNode" unique_id=661195212]
+custom_minimum_size = Vector2(250, 0)
+offset_right = 9.0
+offset_bottom = 55.0
+title = "Flowmap Advection"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("1_74x5s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1273338730]
+layout_mode = 2
+
+[node name="BaseImageButton" type="Button" parent="VBoxContainer" unique_id=968468565]
+layout_mode = 2
+text = "Load Base Image..."
+
+[node name="BasePathLabel" type="Label" parent="VBoxContainer" unique_id=729794827]
+layout_mode = 2
+text = "None"
+
+[node name="FlowmapButton" type="Button" parent="VBoxContainer" unique_id=3324601]
+layout_mode = 2
+text = "Load Flowmap Image..."
+
+[node name="FlowmapPathLabel" type="Label" parent="VBoxContainer" unique_id=577215157]
+layout_mode = 2
+text = "None"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1352499704]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1489332725]
+layout_mode = 2
+text = "Strength"
+
+[node name="StrengthSpinBox" type="SpinBox" parent="VBoxContainer" unique_id=1420162886]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=253654097]
+layout_mode = 2
+text = "Speed"
+
+[node name="SpeedSpinBox" type="SpinBox" parent="VBoxContainer" unique_id=2119948873]
+layout_mode = 2
+max_value = 20.0
+step = 0.01
+value = 1.0
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=979624526]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png", "*.jpg", "*.jpeg")

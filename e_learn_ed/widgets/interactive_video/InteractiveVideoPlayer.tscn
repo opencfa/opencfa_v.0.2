@@ -1,0 +1,6 @@
+[gd_scene format=4 uid="uid://nfelpy14dscu"]
+
+[ext_resource type="Script" uid="uid://dhe5lrc0ypowh" path="res://e_learn_ed/widgets/interactive_video/InteractiveVideoPlayer.gd" id="1_iv_pl"]
+
+[node name="InteractiveVideoPlayer" type="VBoxContainer" unique_id=1678815034]
+script = ExtResource("1_iv_pl")

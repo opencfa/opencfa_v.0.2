@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=4]
+
+[ext_resource type="Script" path="res://e_learn_ed/widgets/color_harmony/ColorHarmonyPlayer.gd" id="1_ch_pl"]
+
+[node name="ColorHarmonyPlayer" type="VBoxContainer"]
+script = ExtResource("1_ch_pl")

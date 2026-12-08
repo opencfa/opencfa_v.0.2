@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WidgetDefinition" load_steps=4 format=4]
+
+[ext_resource type="Script" path="res://e_learn_ed/core/WidgetDefinition.gd" id="1_def"]
+[ext_resource type="PackedScene" path="res://e_learn_ed/widgets/quiz/QuizEditor.tscn" id="2_ed"]
+[ext_resource type="PackedScene" path="res://e_learn_ed/widgets/quiz/QuizPlayer.tscn" id="3_pl"]
+
+[resource]
+script = ExtResource("1_def")
+type_id = "quiz"
+display_name = "Multiple-Choice Quiz"
+category = "Assessment"
+editor_scene = ExtResource("2_ed")
+player_scene = ExtResource("3_pl")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=4]
+
+[ext_resource type="Script" path="res://e_learn_ed/widgets/branching/BranchingPlayer.gd" id="1_br_pl"]
+
+[node name="BranchingPlayer" type="VBoxContainer"]
+script = ExtResource("1_br_pl")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dghch83lqvp4s"]
+
+[ext_resource type="Script" uid="uid://dneoknp8swp4n" path="res://e_learn_ed/widgets/tree_structure_sandbox/TreeStructureSandboxEditor.gd" id="1_editor"]
+
+[node name="TreeStructureSandboxEditor" type="PanelContainer" unique_id=503732650]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_editor")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=864339777]
+layout_mode = 2

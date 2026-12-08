@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://blxvglq88xun"]
+
+[ext_resource type="Script" uid="uid://b0fgly0x726r3" path="res://stage_node.gd" id="1_m6iyr"]
+
+[node name="StageNode" type="GraphNode" unique_id=1797280142]
+offset_right = 9.0
+offset_bottom = 55.0
+title = "Composite Stage"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("1_m6iyr")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1066514481]
+custom_minimum_size = Vector2(350, 400)
+layout_mode = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="ScrollContainer" unique_id=1907488149]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BgButton" type="Button" parent="ScrollContainer/MainVBox" unique_id=1571731062]
+layout_mode = 2
+text = "Load Background Image"
+
+[node name="BgLabel" type="Label" parent="ScrollContainer/MainVBox" unique_id=82013722]
+layout_mode = 2
+text = "None"
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/MainVBox" unique_id=474147691]
+layout_mode = 2
+
+[node name="AddCharButton" type="Button" parent="ScrollContainer/MainVBox" unique_id=1555102153]
+layout_mode = 2
+text = "+ Add Character Slot"
+
+[node name="CharacterList" type="VBoxContainer" parent="ScrollContainer/MainVBox" unique_id=603276831]
+layout_mode = 2
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=100246050]
+access = 2

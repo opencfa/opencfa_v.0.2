@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://boua6i4i4puhb"]
+
+[ext_resource type="Script" uid="uid://bqw0jvtkql1yr" path="res://e_learn_ed/widgets/accordion/AccordionEditor.gd" id="1_acc_ed"]
+
+[node name="AccordionEditor" type="PanelContainer" unique_id=795823002]
+script = ExtResource("1_acc_ed")

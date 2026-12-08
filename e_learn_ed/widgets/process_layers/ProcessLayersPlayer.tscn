@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=4]
+
+[ext_resource type="Script" path="res://e_learn_ed/widgets/process_layers/ProcessLayersPlayer.gd" id="1_pl_pl"]
+
+[node name="ProcessLayersPlayer" type="VBoxContainer"]
+script = ExtResource("1_pl_pl")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=4]
+
+[ext_resource type="Script" path="res://e_learn_ed/widgets/text/TextPlayer.gd" id="1_txt_pl"]
+
+[node name="TextPlayer" type="VBoxContainer"]
+script = ExtResource("1_txt_pl")

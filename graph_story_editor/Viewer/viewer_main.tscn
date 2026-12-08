@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cpfwoj2gix4k2"]
+
+[ext_resource type="Script" uid="uid://27c3cxi2re7i" path="res://Viewer/viewer_main.gd" id="1_t1w8d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2h8vu"]
+
+[node name="ViewerMain" type="Control" unique_id=1793997161]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_t1w8d")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=293884972]
+layer = 0
+
+[node name="BackgroundTexture" type="TextureRect" parent="BackgroundLayer" unique_id=1516413579]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EffectLayer" type="CanvasLayer" parent="." unique_id=1992986523]
+visible = false
+
+[node name="PostProcessRect" type="ColorRect" parent="EffectLayer" unique_id=2971180]
+visible = false
+material = SubResource("ShaderMaterial_2h8vu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CharacterLayer" type="CanvasLayer" parent="." unique_id=266007088]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=819193588]
+layer = 2
+
+[node name="DialogPanel" type="PanelContainer" parent="UILayer" unique_id=1257472637]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/DialogPanel" unique_id=248046016]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CharacterLabel" type="Label" parent="UILayer/DialogPanel/VBoxContainer" unique_id=189218670]
+layout_mode = 2
+
+[node name="DialogText" type="RichTextLabel" parent="UILayer/DialogPanel/VBoxContainer" unique_id=1687791962]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+fit_content = true
+
+[node name="NextButton" type="Button" parent="UILayer" unique_id=1437621366]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -41.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Next"

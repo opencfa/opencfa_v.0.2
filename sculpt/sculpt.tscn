@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cpxu0rdk0cqc8"]
+
+[ext_resource type="Script" uid="uid://qd4qpny2u71w" path="res://sculpt/sculpt.gd" id="1_7jd31"]
+[ext_resource type="Texture2D" uid="uid://cjrt1qcimw76f" path="res://sculpt/matcap/claysurface.png" id="2_sys20"]
+[ext_resource type="Texture2D" uid="uid://bgiduup2ebns4" path="res://sculpt/matcap/greenPlastic.png" id="3_m1w0g"]
+[ext_resource type="Texture2D" uid="uid://bde2b7aqxbqb5" path="res://sculpt/matcap/clayWet.png" id="4_e8yu4"]
+[ext_resource type="Texture2D" uid="uid://bk8fai8weu3vj" path="res://sculpt/matcap/RimLight.png" id="5_n36fq"]
+[ext_resource type="Texture2D" uid="uid://bv5ll7jd3g8bw" path="res://sculpt/matcap/textured.png" id="6_nyyvh"]
+[ext_resource type="Texture2D" uid="uid://jo2b12nwjnmp" path="res://sculpt/matcap/Gold.png" id="7_iqmso"]
+[ext_resource type="Texture2D" uid="uid://bmcaod8itm2fa" path="res://sculpt/matcap/clay2.png" id="8_dktl1"]
+[ext_resource type="Texture2D" uid="uid://be2y7xrvwwyam" path="res://sculpt/matcap/Aluminium.png" id="9_gioyc"]
+[ext_resource type="Texture2D" uid="uid://bmakxlgmpikoa" path="res://sculpt/matcap/Steel.png" id="10_e55cx"]
+[ext_resource type="Texture2D" uid="uid://dowhoumsrkwot" path="res://sculpt/matcap/Soft.png" id="11_4gfc1"]
+
+[sub_resource type="Environment" id="Environment_0wqd7"]
+ssao_enabled = true
+
+[node name="Sculpt" type="Node3D" unique_id=1469360933]
+script = ExtResource("1_7jd31")
+matcap_textures = Array[Texture2D]([ExtResource("2_sys20"), ExtResource("8_dktl1"), ExtResource("4_e8yu4"), ExtResource("3_m1w0g"), ExtResource("7_iqmso"), ExtResource("9_gioyc"), ExtResource("11_4gfc1"), ExtResource("10_e55cx"), ExtResource("5_n36fq"), ExtResource("6_nyyvh")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2072106808]
+environment = SubResource("Environment_0wqd7")

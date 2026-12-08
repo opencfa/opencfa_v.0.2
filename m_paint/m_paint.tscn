@@ -1,0 +1,1412 @@
+[gd_scene format=3 uid="uid://cr5yg6bsluj21"]
+
+[ext_resource type="Script" uid="uid://b08h7wxjik55w" path="res://m_paint/script/m_paint.gd" id="1_2bvks"]
+[ext_resource type="Script" uid="uid://b842lvqo0v4r7" path="res://m_paint/app.gd" id="1_kyehq"]
+[ext_resource type="Script" uid="uid://ce4slqd1f7dsc" path="res://m_paint/window_align_right.gd" id="2_2bvks"]
+[ext_resource type="Texture2D" uid="uid://cdcdr6pjmipt6" path="res://icons/eye32.png" id="3_0q83d"]
+[ext_resource type="Shader" uid="uid://kibhjq05f0o0" path="res://m_paint/shader/flow_advection.gdshader" id="3_oekg4"]
+[ext_resource type="Script" uid="uid://dy6dgmxkfqmuh" path="res://m_paint/display_node.gd" id="4_hhl3u"]
+[ext_resource type="Script" uid="uid://fxw10f0682fx" path="res://m_paint_nle/nle_editor.gd" id="5_52d2v"]
+[ext_resource type="Script" uid="uid://qd4qpny2u71w" path="res://sculpt/sculpt.gd" id="5_kg3ti"]
+[ext_resource type="Texture2D" uid="uid://cg5r08dyemewx" path="res://icons/lock.svg" id="5_x6a2f"]
+[ext_resource type="Texture2D" uid="uid://be2y7xrvwwyam" path="res://sculpt/matcap/Aluminium.png" id="6_3vlr8"]
+[ext_resource type="Shader" uid="uid://dixbcseuvd77l" path="res://m_paint_nle/shader/dome_projection.gdshader" id="6_uf0u4"]
+[ext_resource type="Shader" uid="uid://bn6te8e6n38qb" path="res://m_paint_nle/shader/flow_advection.gdshader" id="7_5hifu"]
+[ext_resource type="Texture2D" uid="uid://bmcaod8itm2fa" path="res://sculpt/matcap/clay2.png" id="7_gavft"]
+[ext_resource type="Texture2D" uid="uid://bde2b7aqxbqb5" path="res://sculpt/matcap/clayWet.png" id="8_f464g"]
+[ext_resource type="Script" uid="uid://cx1t004hds0x" path="res://m_paint_nle/track_container.gd" id="8_gj26p"]
+[ext_resource type="Script" uid="uid://dwdidhj3ubi5r" path="res://m_paint_nle/audio_track.gd" id="9_2ymy3"]
+[ext_resource type="Texture2D" uid="uid://bgiduup2ebns4" path="res://sculpt/matcap/greenPlastic.png" id="10_4f2uc"]
+[ext_resource type="Texture2D" uid="uid://jo2b12nwjnmp" path="res://sculpt/matcap/Gold.png" id="11_52d2v"]
+[ext_resource type="Texture2D" uid="uid://bmakxlgmpikoa" path="res://sculpt/matcap/Steel.png" id="12_uf0u4"]
+[ext_resource type="Texture2D" uid="uid://bv5ll7jd3g8bw" path="res://sculpt/matcap/textured.png" id="13_5hifu"]
+[ext_resource type="Texture2D" uid="uid://68ufba8qltrh" path="res://sculpt/matcap/Copper.png" id="14_52d2v"]
+[ext_resource type="PackedScene" uid="uid://bhc21m4x3k4sx" path="res://portrait/portrit_head47.tscn" id="14_eq67u"]
+[ext_resource type="Script" uid="uid://dsx2euj3j6o34" path="res://graph_story_editor/editor_main.gd" id="19_iwwgy"]
+[ext_resource type="Texture2D" uid="uid://b6le33jb027se" path="res://graph_story_editor/Editor/icons/dialog.png" id="20_0a82f"]
+[ext_resource type="Script" uid="uid://dvd45rdxgfnak" path="res://graph_story_editor/drag_source.gd" id="21_j488h"]
+[ext_resource type="Texture2D" uid="uid://bwwm25c6mouv1" path="res://m_paint/img/image-630493901.png" id="22_x6a2f"]
+[ext_resource type="Texture2D" uid="uid://cghubpaepmq64" path="res://graph_story_editor/Editor/icons/media.png" id="22_x8cr5"]
+[ext_resource type="Texture2D" uid="uid://dvyifvhqd2nu0" path="res://graph_story_editor/Editor/icons/shaders.png" id="23_kyehq"]
+[ext_resource type="Script" uid="uid://dotxb5h2nf8j2" path="res://graph_story_editor/graph_edit.gd" id="24_nlwg1"]
+[ext_resource type="Script" uid="uid://cr4dbl5t6fubq" path="res://projectionmap/poly_main.gd" id="25_x8cr5"]
+[ext_resource type="Script" uid="uid://coxs5pbmacdsh" path="res://projectionmap/bg_texture.gd" id="26_kyehq"]
+[ext_resource type="Script" uid="uid://drs3wya375uih" path="res://projectionmap/paint_canvas.gd" id="27_nlwg1"]
+[ext_resource type="Script" uid="uid://24s86u4kxudk" path="res://paint/paint_main.gd" id="29_ubete"]
+[ext_resource type="Script" uid="uid://cfqiqxxdb0in8" path="res://paint/brushManager.gd" id="30_0q83d"]
+[ext_resource type="Texture2D" uid="uid://oyhf3j603gv2" path="res://paint/brush1/brush_round1_d_0.png" id="31_ybddr"]
+[ext_resource type="Texture2D" uid="uid://bs0gpt8ktrrx0" path="res://paint/vector-shape-circle-stamps-round-260nw-273559382_n_0.jpg" id="32_giax8"]
+[ext_resource type="Texture2D" uid="uid://rabe3lj5lbb5" path="res://paint/brush_round1_black_s_0.png" id="33_eq67u"]
+[ext_resource type="Script" uid="uid://cm7ane4mohkiv" path="res://paint/powder_paint/particle_brush2.gd" id="34_x6a2f"]
+[ext_resource type="Texture2D" uid="uid://bqqsh1akr6mp0" path="res://paint/powder_paint/chalk.png" id="35_5uf77"]
+[ext_resource type="Texture2D" uid="uid://dfwdlg3vc0gsu" path="res://paint/powder_paint/kudukka..png" id="36_ohk76"]
+[ext_resource type="PackedScene" uid="uid://b5so2bvs6o78c" path="res://e_learn_ed/scenes/EditorMain.tscn" id="42_5uf77"]
+[ext_resource type="PackedScene" uid="uid://joa4a8eqv5ib" path="res://AI_tools/ai_tools.tscn" id="42_ohk76"]
+
+[sub_resource type="Environment" id="Environment_kg3ti"]
+ssao_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0wqd7"]
+shader = ExtResource("3_oekg4")
+shader_parameter/flow_scale = 0.15
+shader_parameter/cycle_speed = 0.8
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5uf77"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_e6toe"]
+resource_name = "testLine"
+diffuse_texture = ExtResource("31_ybddr")
+normal_texture = ExtResource("32_giax8")
+specular_texture = ExtResource("33_eq67u")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5jb0q"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1yylw"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+particle_flag_inherit_emitter_scale = true
+emission_shape_scale = Vector3(0.2, 0.2, 0.2)
+emission_shape = 1
+emission_sphere_radius = 1.0
+use_rotation_3d = true
+inherit_velocity_ratio = 0.271
+initial_velocity_min = 369.22998
+initial_velocity_max = 384.62
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+radial_velocity_min = 307.68997
+radial_velocity_max = 307.68997
+gravity = Vector3(0, 98, 0)
+radial_accel_min = 43.01
+radial_accel_max = 43.01
+damping_max = 39.247
+use_scale_3d = true
+scale_3d_min = Vector3(0.12, 0.12, 0.12)
+scale_3d_max = Vector3(1.565, 1.565, 1.565)
+scale_over_velocity_min = 285.32
+scale_over_velocity_max = 317.19998
+turbulence_noise_scale = 10.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e6acp"]
+shader = ExtResource("6_uf0u4")
+shader_parameter/rotation_degrees = -90.0
+shader_parameter/zoom = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iwwgy"]
+shader = ExtResource("7_5hifu")
+shader_parameter/flow_scale = 0.15
+shader_parameter/cycle_speed = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0a82f"]
+
+[node name="App" type="CanvasLayer" unique_id=253066529]
+script = ExtResource("1_kyehq")
+
+[node name="BgClearRect" type="ColorRect" parent="." unique_id=659321593]
+visible = false
+modulate = Color(0.13972, 0.36383152, 0.12808034, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="bgImage" type="TextureRect" parent="." unique_id=1906224175]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("22_x6a2f")
+expand_mode = 3
+
+[node name="Window" type="Window" parent="." unique_id=1372748082]
+oversampling_override = 1.0
+title = "Tools"
+position = Vector2i(0, 36)
+size = Vector2i(300, 500)
+
+[node name="Margin" type="MarginContainer" parent="Window" unique_id=1286870451]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Tabs" type="TabContainer" parent="Window/Margin" unique_id=668007375]
+layout_mode = 2
+current_tab = 0
+
+[node name="MPaint" type="VBoxContainer" parent="Window/Margin/Tabs" unique_id=699665156]
+layout_mode = 2
+mouse_filter = 2
+metadata/_tab_index = 0
+
+[node name="LoadImg" type="Button" parent="Window/Margin/Tabs/MPaint" unique_id=643169820]
+layout_mode = 2
+text = "NewImg"
+
+[node name="SaveBtn" type="Button" parent="Window/Margin/Tabs/MPaint" unique_id=878845185]
+layout_mode = 2
+text = "Save"
+
+[node name="LoadBtn" type="Button" parent="Window/Margin/Tabs/MPaint" unique_id=1477888197]
+layout_mode = 2
+text = "Load"
+
+[node name="ProjectionMap" type="HFlowContainer" parent="Window/Margin/Tabs" unique_id=1327109195]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ShapeSelector" type="OptionButton" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1644027032]
+layout_mode = 2
+
+[node name="AddShapeBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=539556327]
+layout_mode = 2
+text = "Add Shape"
+
+[node name="VSeparator3" type="VSeparator" parent="Window/Margin/Tabs/ProjectionMap" unique_id=848360106]
+layout_mode = 2
+
+[node name="BuildShapeBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1335658346]
+layout_mode = 2
+text = "Build shape"
+
+[node name="SelectToolBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=726641865]
+layout_mode = 2
+text = "Select/Move"
+
+[node name="VSeparator4" type="VSeparator" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1132865145]
+layout_mode = 2
+
+[node name="LoadTextureBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1041536407]
+layout_mode = 2
+text = "Texture"
+
+[node name="DrawModeToggleBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1851118710]
+layout_mode = 2
+text = "Toggle Draw Mode"
+
+[node name="ColorPickerBtn" type="ColorPickerButton" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1681459911]
+layout_mode = 2
+text = "Col"
+color = Color(0.9955804, 0.99558026, 0.99558026, 1)
+
+[node name="BrushSelectorBtn" type="OptionButton" parent="Window/Margin/Tabs/ProjectionMap" unique_id=2043915289]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Window/Margin/Tabs/ProjectionMap" unique_id=614673807]
+layout_mode = 2
+text = "🖌️"
+
+[node name="BrushSizeSlider" type="HSlider" parent="Window/Margin/Tabs/ProjectionMap" unique_id=318770717]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+min_value = 1.0
+max_value = 200.0
+value = 1.0
+
+[node name="LoadBrushBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=342222496]
+layout_mode = 2
+text = "Load Brush Tex"
+
+[node name="EditStrokesBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=551508273]
+layout_mode = 2
+text = "Edit Strokes"
+
+[node name="EraserBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1784224795]
+layout_mode = 2
+text = "Stroke Eraser"
+
+[node name="VSeparator2" type="VSeparator" parent="Window/Margin/Tabs/ProjectionMap" unique_id=81506177]
+layout_mode = 2
+
+[node name="DeleteBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1521266079]
+layout_mode = 2
+text = "Delete Selected"
+
+[node name="FullscreenBtn" type="OptionButton" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1226347249]
+visible = false
+layout_mode = 2
+flat = true
+selected = 0
+item_count = 2
+popup/item_0/text = "Fullscreen"
+popup/item_0/id = 0
+popup/item_1/text = "Window"
+popup/item_1/id = 1
+
+[node name="ClearStrokesBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1787792521]
+layout_mode = 2
+text = "ClearAllStrokes"
+
+[node name="ClearPolysBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=1550833604]
+layout_mode = 2
+text = "ClearAllPolys"
+
+[node name="WebcamToggleBtn" type="Button" parent="Window/Margin/Tabs/ProjectionMap" unique_id=607091389]
+layout_mode = 2
+disabled = true
+text = "Camera(Disabled)"
+
+[node name="Painter" type="VBoxContainer" parent="Window/Margin/Tabs" unique_id=861558844]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="Window/Margin/Tabs/Painter" unique_id=975491870]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Color"
+
+[node name="ColorPickerforLight" type="ColorPickerButton" parent="Window/Margin/Tabs/Painter" unique_id=521540442]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Color"
+
+[node name="OptionButton" type="OptionButton" parent="Window/Margin/Tabs/Painter" unique_id=866264853]
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Add"
+popup/item_0/id = 0
+popup/item_1/text = "Subtract"
+popup/item_1/id = 1
+popup/item_2/text = "Mix"
+popup/item_2/id = 2
+
+[node name="lightenergy" type="HSlider" parent="Window/Margin/Tabs/Painter" unique_id=1704132079]
+layout_mode = 2
+max_value = 16.0
+step = 0.01
+
+[node name="Brushsize" type="HSlider" parent="Window/Margin/Tabs/Painter" unique_id=1325646261]
+layout_mode = 2
+min_value = 1.0
+max_value = 200.0
+step = 0.01
+value = 1.0
+
+[node name="MoveLightToggle" type="CheckButton" parent="Window/Margin/Tabs/Painter" unique_id=452824919]
+layout_mode = 2
+text = "Angle "
+
+[node name="OilBrush1Button" type="Button" parent="Window/Margin/Tabs/Painter" unique_id=630960505]
+layout_mode = 2
+text = "OilBrsh"
+
+[node name="ParticleBrush1Button" type="Button" parent="Window/Margin/Tabs/Painter" unique_id=400655538]
+layout_mode = 2
+text = "PowderBrush"
+
+[node name="BgColorButton" type="CheckButton" parent="Window/Margin/Tabs/Painter" unique_id=817352397]
+layout_mode = 2
+text = "Bgcolor"
+
+[node name="BgColorPicker" type="ColorPickerButton" parent="Window/Margin/Tabs/Painter" unique_id=105291329]
+layout_mode = 2
+text = "BGColor"
+color = Color(0.93901956, 0.79538494, 0.92492956, 1)
+
+[node name="BgImageButton" type="Button" parent="Window/Margin/Tabs/Painter" unique_id=67336433]
+layout_mode = 2
+text = "BgImageLoad"
+
+[node name="BgImageShow" type="CheckButton" parent="Window/Margin/Tabs/Painter" unique_id=1693568729]
+layout_mode = 2
+text = "BgImageShow"
+
+[node name="FileDialog" type="FileDialog" parent="Window/Margin/Tabs/Painter" unique_id=286884682]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
+
+[node name="Ai" type="VBoxContainer" parent="Window/Margin/Tabs" unique_id=1978627799]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Button" type="Button" parent="Window/Margin/Tabs/Ai" unique_id=2089457128]
+visible = false
+layout_mode = 2
+disabled = true
+text = "Test"
+
+[node name="FigureStudy" type="VBoxContainer" parent="Window/Margin/Tabs" unique_id=890807710]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="Portrait" type="FoldableContainer" parent="Window/Margin/Tabs/FigureStudy" unique_id=1137482477]
+layout_mode = 2
+title = "Portrait"
+
+[node name="PortraitHFlow" type="HFlowContainer" parent="Window/Margin/Tabs/FigureStudy/Portrait" unique_id=720408525]
+layout_mode = 2
+
+[node name="PotrraitButton" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=2101089344]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton2" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=1866182740]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton3" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=484199558]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton4" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=343433309]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton5" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=902314538]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton6" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=496218837]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton7" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=1894655758]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton8" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=753083405]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton9" type="Button" parent="Window/Margin/Tabs/FigureStudy/Portrait/PortraitHFlow" unique_id=1238486697]
+layout_mode = 2
+text = "P1"
+
+[node name="FullFigure" type="FoldableContainer" parent="Window/Margin/Tabs/FigureStudy" unique_id=2111507145]
+layout_mode = 2
+folded = true
+title = "Full Figure"
+
+[node name="FigureStudyHFlow" type="HFlowContainer" parent="Window/Margin/Tabs/FigureStudy/FullFigure" unique_id=775742016]
+visible = false
+layout_mode = 2
+
+[node name="PotrraitButton" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=1558900956]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton2" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=153024894]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton3" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=1465224948]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton4" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=759810521]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton5" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=1503934409]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton6" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=838587071]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton7" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=138702386]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton8" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=105906995]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton9" type="Button" parent="Window/Margin/Tabs/FigureStudy/FullFigure/FigureStudyHFlow" unique_id=1853346951]
+layout_mode = 2
+text = "P1"
+
+[node name="NudeStudy" type="FoldableContainer" parent="Window/Margin/Tabs/FigureStudy" unique_id=1460476903]
+layout_mode = 2
+folded = true
+title = "Nude"
+
+[node name="NudeStudyHFlow2" type="HFlowContainer" parent="Window/Margin/Tabs/FigureStudy/NudeStudy" unique_id=1059400887]
+visible = false
+layout_mode = 2
+
+[node name="PotrraitButton" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=1425694289]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton2" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=1839584755]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton3" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=775159528]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton4" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=1034947992]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton5" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=1726195400]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton6" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=484534242]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton7" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=1264932022]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton8" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=1986923758]
+layout_mode = 2
+text = "P1"
+
+[node name="PotrraitButton9" type="Button" parent="Window/Margin/Tabs/FigureStudy/NudeStudy/NudeStudyHFlow2" unique_id=1494007038]
+layout_mode = 2
+text = "P1"
+
+[node name="About" type="VBoxContainer" parent="Window/Margin/Tabs" unique_id=1456545623]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Window/Margin/Tabs/About" unique_id=322970517]
+layout_mode = 2
+size_flags_vertical = 3
+text = "OpenCFA_v.0.2
+Copyright OpenCFA Foundation 2020 -2026s
+This is an opensource project under MIT license.
+This project uses
+Godot Engine(https://gosotengine.org)
+GeminiAI
+Github
+Blender
+Gimp
+ICT FaceKit
+LeePerrySmith Model.
+Thanks to all the unknown heroes wito may not be credited heres"
+fit_content = true
+
+[node name="Window2" type="Window" parent="." unique_id=897788793]
+disable_3d = true
+oversampling_override = 1.0
+title = "Mode"
+position = Vector2i(0, 36)
+size = Vector2i(300, 500)
+content_scale_mode = 1
+script = ExtResource("2_2bvks")
+
+[node name="Margin" type="MarginContainer" parent="Window2" unique_id=410198399]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Tabs" type="TabContainer" parent="Window2/Margin" unique_id=1043486431]
+layout_mode = 2
+current_tab = 1
+
+[node name="App" type="VBoxContainer" parent="Window2/Margin/Tabs" unique_id=1312847830]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="QuitBtn" type="Button" parent="Window2/Margin/Tabs/App" unique_id=198262639]
+layout_mode = 2
+text = "Quit"
+
+[node name="Mode" type="VFlowContainer" parent="Window2/Margin/Tabs" unique_id=1305292807]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+metadata/_tab_index = 1
+
+[node name="HBox1" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=1951650125]
+layout_mode = 2
+
+[node name="MpaintLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox1" unique_id=802464889]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "MPaint"
+
+[node name="ShowMpaint" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox1" unique_id=1527372695]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateMpaint" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox1" unique_id=349477055]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HSeparator" type="HSeparator" parent="Window2/Margin/Tabs/Mode" unique_id=2099789135]
+layout_mode = 2
+
+[node name="HBox3" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=934792178]
+layout_mode = 2
+
+[node name="PainterLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox3" unique_id=1354820497]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "Paint"
+
+[node name="ShowPaint" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox3" unique_id=258532326]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivatePaint" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox3" unique_id=980884041]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HSeparator3" type="HSeparator" parent="Window2/Margin/Tabs/Mode" unique_id=430281457]
+layout_mode = 2
+
+[node name="HBox4" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=79704613]
+layout_mode = 2
+
+[node name="SculptorLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox4" unique_id=1162286080]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "Sculpt"
+
+[node name="ShowSculpt" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox4" unique_id=1618072868]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateSculpt" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox4" unique_id=1791513350]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HSeparator4" type="HSeparator" parent="Window2/Margin/Tabs/Mode" unique_id=439361411]
+layout_mode = 2
+
+[node name="HBox6" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=789556422]
+layout_mode = 2
+
+[node name="VisualWriterLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox6" unique_id=1956124044]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "ProjectionMap"
+
+[node name="ShowProjMapper" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox6" unique_id=532634834]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateProjMapper" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox6" unique_id=1602193965]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HSeparator5" type="HSeparator" parent="Window2/Margin/Tabs/Mode" unique_id=522553019]
+layout_mode = 2
+
+[node name="HBox2" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=1293769522]
+layout_mode = 2
+
+[node name="MpaintNLELbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox2" unique_id=1087402801]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "NLE"
+
+[node name="ShowMpaintNLEBtn" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox2" unique_id=1670125344]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateMpaintNLEBtn" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox2" unique_id=2100538718]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HSeparator7" type="HSeparator" parent="Window2/Margin/Tabs/Mode" unique_id=660206159]
+layout_mode = 2
+
+[node name="HBox5" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=27355776]
+layout_mode = 2
+
+[node name="VisualWriterLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox5" unique_id=389449473]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "VisualWriter"
+
+[node name="ShowVisualWriter" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox5" unique_id=1974903005]
+layout_mode = 2
+size_flags_horizontal = 8
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateVisualWriter" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox5" unique_id=1322240368]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HSeparator6" type="HSeparator" parent="Window2/Margin/Tabs/Mode" unique_id=1494640418]
+layout_mode = 2
+
+[node name="HBox9" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=328256138]
+layout_mode = 2
+
+[node name="VisualWriterLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox9" unique_id=1932252540]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "Ai Image/Text"
+
+[node name="ShowAiImageAndTextScn" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox9" unique_id=507944864]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateAIImageAndTextScn" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox9" unique_id=1011924003]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HSeparator8" type="HSeparator" parent="Window2/Margin/Tabs/Mode" unique_id=666015489]
+layout_mode = 2
+
+[node name="HBox8" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=1768834540]
+layout_mode = 2
+
+[node name="figureStudyLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox8" unique_id=25798829]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "FigureStudy"
+
+[node name="ShowFigStudyBtn" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox8" unique_id=1924071913]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateFigStudyBtn" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox8" unique_id=1779830463]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="HBox10" type="HBoxContainer" parent="Window2/Margin/Tabs/Mode" unique_id=684251997]
+layout_mode = 2
+
+[node name="figureStudyLbl" type="Label" parent="Window2/Margin/Tabs/Mode/HBox10" unique_id=45061976]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49019608, 0.8039216, 0.9019608, 1)
+text = "ElearnAuthor"
+
+[node name="ShowELearnEd" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox10" unique_id=1438292788]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("3_0q83d")
+
+[node name="ActivateELearnEditor" type="CheckBox" parent="Window2/Margin/Tabs/Mode/HBox10" unique_id=1597972578]
+layout_mode = 2
+size_flags_horizontal = 10
+icon = ExtResource("5_x6a2f")
+
+[node name="Sculpt" type="Node3D" parent="." unique_id=1323236365 node_paths=PackedStringArray("windowtab")]
+visible = false
+script = ExtResource("5_kg3ti")
+matcap_textures = Array[Texture2D]([ExtResource("6_3vlr8"), ExtResource("7_gavft"), ExtResource("8_f464g"), ExtResource("14_52d2v"), ExtResource("10_4f2uc"), ExtResource("11_52d2v"), ExtResource("12_uf0u4"), ExtResource("13_5hifu")])
+windowtab = NodePath("../Window/Margin/Tabs")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Sculpt" unique_id=614741936]
+environment = SubResource("Environment_kg3ti")
+
+[node name="portrait" parent="." unique_id=1590089021 instance=ExtResource("14_eq67u")]
+visible = false
+
+[node name="m_paint" type="Control" parent="." unique_id=849544118]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_2bvks")
+
+[node name="ColorRect" type="ColorRect" parent="m_paint" unique_id=65205205]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="m_paint" unique_id=918327193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DisplayImage" type="TextureRect" parent="m_paint/Scroll" unique_id=1522306119]
+material = SubResource("ShaderMaterial_0wqd7")
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+texture = SubResource("ViewportTexture_5uf77")
+stretch_mode = 5
+script = ExtResource("4_hhl3u")
+
+[node name="SaveDialog" type="FileDialog" parent="m_paint" unique_id=1918891504]
+force_native = true
+mode_overrides_title = false
+access = 2
+filters = PackedStringArray("*.flm", "*.flowmap", "*.fm")
+
+[node name="LoadDialog" type="FileDialog" parent="m_paint" unique_id=138259203]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.flm", "*.flowmap", "*.fm")
+
+[node name="LoadNewImage" type="FileDialog" parent="m_paint" unique_id=1409124823]
+title = "Open a File"
+mode_overrides_title = false
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
+
+[node name="Camera2D" type="Camera2D" parent="m_paint" unique_id=1239725284]
+anchor_mode = 0
+
+[node name="FlowViewport" type="SubViewport" parent="m_paint" unique_id=1926196835]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_clear_mode = 1
+render_target_update_mode = 4
+
+[node name="NeutralBackground" type="ColorRect" parent="m_paint/FlowViewport" unique_id=740977954]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ProjMapContainer" type="Control" parent="." unique_id=606848087]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PolyMain" type="Node2D" parent="ProjMapContainer" unique_id=1612920926]
+script = ExtResource("25_x8cr5")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="ProjMapContainer/PolyMain" unique_id=215155346]
+layer = -1
+
+[node name="BGTexture" type="TextureRect" parent="ProjMapContainer/PolyMain/BackgroundLayer" unique_id=431120251]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+flip_h = true
+script = ExtResource("26_kyehq")
+
+[node name="MappingContainer" type="Node2D" parent="ProjMapContainer/PolyMain" unique_id=600718402]
+
+[node name="ForegroundLayer" type="CanvasLayer" parent="ProjMapContainer/PolyMain" unique_id=2022871221]
+
+[node name="PaintCanvas" type="Control" parent="ProjMapContainer/PolyMain/ForegroundLayer" unique_id=1898152859]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("27_nlwg1")
+
+[node name="UILayer" type="CanvasLayer" parent="ProjMapContainer/PolyMain" unique_id=1005588081]
+layer = 2
+
+[node name="BrushDialog" type="FileDialog" parent="ProjMapContainer/PolyMain/UILayer" unique_id=2047306946]
+oversampling_override = 1.0
+title = "Open a File"
+initial_position = 2
+size = Vector2i(600, 400)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
+
+[node name="TextureDialog" type="FileDialog" parent="ProjMapContainer/PolyMain/UILayer" unique_id=590133376]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+size = Vector2i(600, 400)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
+
+[node name="readMe" type="RichTextLabel" parent="ProjMapContainer/PolyMain" unique_id=1147670145]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 860.0
+offset_top = 235.0
+offset_right = 1080.0
+offset_bottom = 398.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+text = "A.S.Sajith
+Projection mapping tool  v. alpha 001
+Toggle drawmode to draw with the selected color and brush
+Edit strokes to edit strokes.
+To add a polygon select quad or triangle then press add shape
+To create a custom shape clic Build custom shape btn then left clck on canvas to add points, right click to close polygon. Then load texture to texture it. Redraw is not optimal. Need to load again for correct Uvs.s
+Toggle webcam to use webacm as background. Nit tested"
+
+[node name="readMe2" type="RichTextLabel" parent="ProjMapContainer/PolyMain" unique_id=2106056459]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 862.0
+offset_top = 431.0
+offset_right = 1082.0
+offset_bottom = 594.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+text = "Run this to run the camera server first. This is necessary to overcome the limitation of Godot in handling wecam feed directly. 
+tt@pop-os:~/Documents/pycamera$ python3 cam.py
+Streaming webcam to Godot at 127.0.0.1:4242...
+"
+
+[node name="Paint_main" type="Control" parent="." unique_id=1897153529]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("29_ubete")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Paint_main" unique_id=40564353]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="Paint_main/SubViewportContainer" unique_id=700047634]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_clear_mode = 1
+render_target_update_mode = 0
+
+[node name="Node2D" type="Node2D" parent="Paint_main/SubViewportContainer/SubViewport" unique_id=2127338078]
+script = ExtResource("30_0q83d")
+
+[node name="Line2D" type="Line2D" parent="Paint_main/SubViewportContainer/SubViewport/Node2D" unique_id=913175017]
+visible = false
+position = Vector2(143, 211)
+points = PackedVector2Array(90, 390, 195, 338, 296, 329, 379.61798, 335.5484, 462, 342, 540.673, 340.27722, 599, 339, 759, 308, 902, 343)
+width = 100.0
+default_color = Color(0.7019608, 0.4627451, 0.16862746, 1)
+texture = SubResource("CanvasTexture_e6toe")
+texture_mode = 1
+joint_mode = 1
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Paint_main/SubViewportContainer/SubViewport/Node2D" unique_id=2129162886]
+position = Vector2(273, 154)
+color = Color(0.12921524, 0.36852714, 0, 1)
+energy = 0.75
+shadow_enabled = true
+shadow_color = Color(0.05490196, 0.03529412, 0.078431375, 0)
+height = 0.07
+
+[node name="PowderBrush" type="Node2D" parent="Paint_main/SubViewportContainer/SubViewport" unique_id=1970830711]
+visible = false
+script = ExtResource("34_x6a2f")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Paint_main/SubViewportContainer/SubViewport/PowderBrush" unique_id=1451369857]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_5jb0q")
+amount = 10
+amount_ratio = 0.0542
+sub_emitter = NodePath(".")
+texture = ExtResource("35_5uf77")
+lifetime = 11.09
+interp_to_end = 0.416
+speed_scale = 0.0
+explosiveness = 1.0
+draw_order = 2
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_1yylw")
+
+[node name="Kudukka" type="Sprite2D" parent="Paint_main/SubViewportContainer" unique_id=329395844]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("36_ohk76")
+offset = Vector2(-1, -128)
+
+[node name="MPaint_NLE" type="ColorRect" parent="." unique_id=1149310323]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.15, 1)
+
+[node name="BG_Blocker_Col_Rect" type="ColorRect" parent="MPaint_NLE" unique_id=680682576]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.1728327, 0.17283267, 0.17283267, 1)
+
+[node name="EditorMain" type="VBoxContainer" parent="MPaint_NLE" unique_id=334270845]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99504876, 1.0110128)
+script = ExtResource("5_52d2v")
+
+[node name="MainSplit" type="HSplitContainer" parent="MPaint_NLE/EditorMain" unique_id=257113585]
+layout_mode = 2
+size_flags_vertical = 3
+split_offsets = PackedInt32Array(-176)
+split_offset = -176
+
+[node name="ProjectBin" type="VBoxContainer" parent="MPaint_NLE/EditorMain/MainSplit" unique_id=993500022]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="BinToolbar" type="HBoxContainer" parent="MPaint_NLE/EditorMain/MainSplit/ProjectBin" unique_id=784486575]
+layout_mode = 2
+
+[node name="BtnAddToBin" type="Button" parent="MPaint_NLE/EditorMain/MainSplit/ProjectBin/BinToolbar" unique_id=1184065857]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+ Add Files"
+
+[node name="BinScroll" type="ScrollContainer" parent="MPaint_NLE/EditorMain/MainSplit/ProjectBin" unique_id=1177466826]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BinGrid" type="GridContainer" parent="MPaint_NLE/EditorMain/MainSplit/ProjectBin/BinScroll" unique_id=613873025]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+
+[node name="VBoxMain" type="VBoxContainer" parent="MPaint_NLE/EditorMain/MainSplit" unique_id=1069689873]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PreviewPanel" type="ColorRect" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain" unique_id=1923457107]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.20871013, 0.20871016, 0.20871013, 1)
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel" unique_id=280787446]
+
+[node name="DomeLens" type="ColorRect" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel" unique_id=577172563]
+material = SubResource("ShaderMaterial_e6acp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="LensContainer" type="AspectRatioContainer" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel" unique_id=1569929428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 2.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer" unique_id=747023722]
+layout_mode = 2
+stretch = true
+
+[node name="PlaybackViewport" type="SubViewport" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer" unique_id=165964808]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+render_target_update_mode = 0
+
+[node name="DisplayRect" type="TextureRect" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=1984425715]
+material = SubResource("ShaderMaterial_iwwgy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SceneHost" type="TextureRect" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=628028665]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=1599293398]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="OverlayText" type="Label" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport/Control" unique_id=1018677138]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=1869684039]
+copy_mode = 2
+
+[node name="EffectHost" type="ColorRect" parent="MPaint_NLE/EditorMain/MainSplit/VBoxMain/PreviewPanel/LensContainer/SubViewportContainer/PlaybackViewport" unique_id=1823587452]
+visible = false
+material = SubResource("ShaderMaterial_0a82f")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MPaint_NLE/EditorMain" unique_id=1320371268]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Toolbar" type="HBoxContainer" parent="MPaint_NLE/EditorMain/VBoxContainer" unique_id=820340739]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="BtnPlay" type="Button" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=861369784]
+layout_mode = 2
+text = "Play"
+
+[node name="BtnStop" type="Button" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=1984469494]
+layout_mode = 2
+text = "Stop"
+
+[node name="BtnAddClip" type="Button" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=1681170678]
+layout_mode = 2
+text = "AddClip"
+
+[node name="BtnAddAudio" type="Button" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=472455163]
+layout_mode = 2
+text = "AddAudio"
+
+[node name="BtnAddEffect" type="Button" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=1998416068]
+layout_mode = 2
+text = "Add FX"
+
+[node name="BtnSaveTimeLine" type="Button" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=1489109008]
+layout_mode = 2
+text = "SaveTimeline
+"
+
+[node name="BtnLoadTimeline" type="Button" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=257997371]
+layout_mode = 2
+text = "LoadTimeline"
+
+[node name="ToggleMaximize" type="CheckButton" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=1089053465]
+layout_mode = 2
+text = "Maximize on Play"
+
+[node name="ToggleDom" type="CheckButton" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=1012418388]
+layout_mode = 2
+text = "Dome Output"
+
+[node name="LblTotalDuration" type="Label" parent="MPaint_NLE/EditorMain/VBoxContainer/Toolbar" unique_id=1623704731]
+layout_mode = 2
+
+[node name="TimelineScroll" type="ScrollContainer" parent="MPaint_NLE/EditorMain/VBoxContainer" unique_id=1583154199]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TrackVBox" type="VBoxContainer" parent="MPaint_NLE/EditorMain/VBoxContainer/TimelineScroll" unique_id=1746317409]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VideoTrack" type="HBoxContainer" parent="MPaint_NLE/EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=1928360637]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("8_gj26p")
+
+[node name="HSeparator" type="HSeparator" parent="MPaint_NLE/EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=74271603]
+layout_mode = 2
+
+[node name="AudioTrack" type="HBoxContainer" parent="MPaint_NLE/EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=432400325]
+layout_mode = 2
+script = ExtResource("9_2ymy3")
+
+[node name="HSeparator2" type="HSeparator" parent="MPaint_NLE/EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=911242710]
+layout_mode = 2
+
+[node name="EffectTrack" type="HBoxContainer" parent="MPaint_NLE/EditorMain/VBoxContainer/TimelineScroll/TrackVBox" unique_id=1388850295]
+layout_mode = 2
+
+[node name="FileName" type="Label" parent="MPaint_NLE/EditorMain" unique_id=1292481536]
+visible = false
+layout_mode = 2
+
+[node name="FileDialog" type="FileDialog" parent="MPaint_NLE/EditorMain" unique_id=1846114000]
+title = "Open a File"
+file_mode = 0
+access = 2
+
+[node name="PlaybackTimer" type="Timer" parent="MPaint_NLE/EditorMain" unique_id=794921803]
+one_shot = true
+
+[node name="GraphStoryEditor" type="Control" parent="." unique_id=295977742]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("19_iwwgy")
+
+[node name="BG_Blocker_Col_Rect" type="ColorRect" parent="GraphStoryEditor" unique_id=1592402586]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.1728327, 0.17283267, 0.17283267, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GraphStoryEditor" unique_id=1862770697]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="GraphStoryEditor/HBoxContainer" unique_id=1049256141]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GraphStoryEditor/HBoxContainer/PanelContainer" unique_id=275817510]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=966170521]
+layout_mode = 2
+text = "Nodes"
+
+[node name="DialogDragButton" type="TextureRect" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=2045927516]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("20_0a82f")
+script = ExtResource("21_j488h")
+node_type = "DialogNode"
+
+[node name="MediaDragButton" type="TextureRect" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1669109557]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("22_x8cr5")
+script = ExtResource("21_j488h")
+node_type = "MediaNode"
+
+[node name="ShaderDragButton" type="TextureRect" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=304717392]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("23_kyehq")
+script = ExtResource("21_j488h")
+node_type = "ShaderNode"
+
+[node name="ShaderDragButton2" type="TextureRect" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=10449950]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("23_kyehq")
+script = ExtResource("21_j488h")
+node_type = "FlowmapNode"
+
+[node name="SpeakingCharacteBtnr" type="TextureRect" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=714826784]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("23_kyehq")
+script = ExtResource("21_j488h")
+node_type = "CharacterNode"
+
+[node name="SpeakingCharacteBtnr2" type="TextureRect" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=312635971]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("23_kyehq")
+script = ExtResource("21_j488h")
+node_type = "CompositeStage"
+
+[node name="PreviewButton" type="Button" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=22298224]
+layout_mode = 2
+text = "Preview"
+
+[node name="SaveButton" type="Button" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1900876486]
+layout_mode = 2
+text = "Save"
+
+[node name="LoadButton" type="Button" parent="GraphStoryEditor/HBoxContainer/PanelContainer/VBoxContainer" unique_id=241318646]
+layout_mode = 2
+text = "Load"
+
+[node name="GraphEdit" type="GraphEdit" parent="GraphStoryEditor/HBoxContainer" unique_id=1264057165]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+show_grid = false
+right_disconnects = true
+script = ExtResource("24_nlwg1")
+
+[node name="PreviewWindow" type="Window" parent="GraphStoryEditor" unique_id=2034487195]
+oversampling_override = 1.0
+title = "Story Preview"
+position = Vector2i(0, 36)
+size = Vector2i(800, 600)
+visible = false
+
+[node name="ELearn_EditorMain" parent="." unique_id=956821208 instance=ExtResource("42_5uf77")]
+visible = false
+
+[node name="AI_tools" parent="." unique_id=619438512 instance=ExtResource("42_ohk76")]
+visible = false
+
+[connection signal="pressed" from="Window/Margin/Tabs/MPaint/LoadImg" to="m_paint" method="_on_load_img_pressed"]
+[connection signal="pressed" from="Window/Margin/Tabs/MPaint/SaveBtn" to="m_paint" method="_on_save_btn_pressed"]
+[connection signal="pressed" from="Window/Margin/Tabs/MPaint/LoadBtn" to="m_paint" method="_on_load_btn_pressed"]
+[connection signal="color_changed" from="Window/Margin/Tabs/Painter/ColorPickerforLight" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_color_pickerfor_light_color_changed"]
+[connection signal="item_selected" from="Window/Margin/Tabs/Painter/OptionButton" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_option_button_item_selected"]
+[connection signal="value_changed" from="Window/Margin/Tabs/Painter/lightenergy" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_lightenergy_value_changed"]
+[connection signal="value_changed" from="Window/Margin/Tabs/Painter/Brushsize" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_brushsize_value_changed"]
+[connection signal="toggled" from="Window/Margin/Tabs/Painter/MoveLightToggle" to="Paint_main/SubViewportContainer/SubViewport/Node2D" method="_on_move_light_toggle_toggled"]
+[connection signal="pressed" from="Window/Margin/Tabs/Painter/OilBrush1Button" to="Paint_main" method="_on_oil_brush_1_button_pressed"]
+[connection signal="pressed" from="Window/Margin/Tabs/Painter/ParticleBrush1Button" to="Paint_main" method="_on_particle_brush_1_button_pressed"]
+[connection signal="toggled" from="Window/Margin/Tabs/Painter/BgColorButton" to="Paint_main" method="_on_bg_color_button_toggled"]
+[connection signal="pressed" from="Window/Margin/Tabs/Painter/BgImageButton" to="Paint_main" method="_on_bg_image_button_pressed"]
+[connection signal="toggled" from="Window/Margin/Tabs/Painter/BgImageShow" to="Paint_main" method="_on_bg_image_show_toggled"]
+[connection signal="file_selected" from="Window/Margin/Tabs/Painter/FileDialog" to="Paint_main" method="_on_file_dialog_file_selected"]
+[connection signal="pressed" from="Window2/Margin/Tabs/App/QuitBtn" to="." method="_on_quit_btn_pressed"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox1/ShowMpaint" to="." method="_on_show_mpaint_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox1/ActivateMpaint" to="." method="_on_activate_mpaint_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox3/ShowPaint" to="." method="_on_show_paint_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox3/ActivatePaint" to="." method="_on_activate_paint_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox4/ShowSculpt" to="." method="_on_show_sculpt_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox4/ActivateSculpt" to="." method="_on_activate_sculpt_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox6/ShowProjMapper" to="." method="_on_show_proj_mapper_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox6/ActivateProjMapper" to="." method="_on_activate_proj_mapper_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox2/ShowMpaintNLEBtn" to="." method="_on_show_mpaint_nle_btn_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox2/ActivateMpaintNLEBtn" to="." method="_on_activate_mpaint_nle_btn_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox5/ShowVisualWriter" to="." method="_on_show_visual_writer_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox5/ActivateVisualWriter" to="." method="_on_activate_visual_writer_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox9/ShowAiImageAndTextScn" to="." method="_on_show_ai_image_and_text_scn_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox9/ActivateAIImageAndTextScn" to="." method="_on_activate_ai_image_and_text_scn_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox8/ShowFigStudyBtn" to="." method="_on_show_fig_study_btn_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox8/ActivateFigStudyBtn" to="." method="_on_activate_fig_study_btn_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox10/ShowELearnEd" to="." method="_on_show_e_learn_ed_toggled"]
+[connection signal="toggled" from="Window2/Margin/Tabs/Mode/HBox10/ActivateELearnEditor" to="." method="_on_activate_e_learn_editor_toggled"]
+[connection signal="file_selected" from="m_paint/SaveDialog" to="m_paint" method="_on_save_file_selected"]
+[connection signal="file_selected" from="m_paint/LoadDialog" to="m_paint" method="_on_load_file_selected"]
+[connection signal="file_selected" from="m_paint/LoadNewImage" to="m_paint" method="_on_load_new_image_file_selected"]

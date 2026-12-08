@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://d4kt1y6ufo4wk"]
+
+[ext_resource type="Script" uid="uid://dsx2euj3j6o34" path="res://graph_story_editor/editor_main.gd" id="1_6p0iu"]
+[ext_resource type="Script" uid="uid://dvd45rdxgfnak" path="res://graph_story_editor/drag_source.gd" id="1_st2if"]
+[ext_resource type="Texture2D" uid="uid://b6le33jb027se" path="res://graph_story_editor/Editor/icons/dialog.png" id="2_b6cd0"]
+[ext_resource type="Script" uid="uid://dotxb5h2nf8j2" path="res://graph_story_editor/graph_edit.gd" id="3_0rrwi"]
+[ext_resource type="Texture2D" uid="uid://cghubpaepmq64" path="res://graph_story_editor/Editor/icons/media.png" id="4_88bej"]
+[ext_resource type="Texture2D" uid="uid://dvyifvhqd2nu0" path="res://graph_story_editor/Editor/icons/shaders.png" id="5_dc1q4"]
+
+[node name="Control" type="Control" unique_id=1544024198]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditorMain" type="Control" parent="." unique_id=737593459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6p0iu")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EditorMain" unique_id=938841356]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="EditorMain/HBoxContainer" unique_id=354517598]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EditorMain/HBoxContainer/PanelContainer" unique_id=1589595776]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=729293629]
+layout_mode = 2
+text = "Nodes"
+
+[node name="DialogDragButton" type="TextureRect" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1042664358]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("2_b6cd0")
+script = ExtResource("1_st2if")
+node_type = "DialogNode"
+
+[node name="MediaDragButton" type="TextureRect" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=2070708156]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("4_88bej")
+script = ExtResource("1_st2if")
+node_type = "MediaNode"
+
+[node name="ShaderDragButton" type="TextureRect" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=390639372]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("5_dc1q4")
+script = ExtResource("1_st2if")
+node_type = "ShaderNode"
+
+[node name="ShaderDragButton2" type="TextureRect" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1656968835]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("5_dc1q4")
+script = ExtResource("1_st2if")
+node_type = "FlowmapNode"
+
+[node name="SpeakingCharacteBtnr" type="TextureRect" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=34512332]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("5_dc1q4")
+script = ExtResource("1_st2if")
+node_type = "CharacterNode"
+
+[node name="SpeakingCharacteBtnr2" type="TextureRect" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1913305228]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 2
+texture = ExtResource("5_dc1q4")
+script = ExtResource("1_st2if")
+node_type = "CompositeStage"
+
+[node name="PreviewButton" type="Button" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=1498209866]
+layout_mode = 2
+text = "Preview"
+
+[node name="SaveButton" type="Button" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=339629824]
+layout_mode = 2
+text = "Save"
+
+[node name="LoadButton" type="Button" parent="EditorMain/HBoxContainer/PanelContainer/VBoxContainer" unique_id=583816872]
+layout_mode = 2
+text = "Load"
+
+[node name="GraphEdit" type="GraphEdit" parent="EditorMain/HBoxContainer" unique_id=222360716]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+scroll_offset = Vector2(-159, -82)
+right_disconnects = true
+script = ExtResource("3_0rrwi")
+
+[node name="PreviewWindow" type="Window" parent="EditorMain" unique_id=255181909]
+oversampling_override = 1.0
+title = "Story Preview"
+position = Vector2i(0, 36)
+size = Vector2i(800, 600)
+visible = false

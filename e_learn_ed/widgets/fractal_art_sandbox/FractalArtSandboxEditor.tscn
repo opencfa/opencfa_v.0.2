@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://biqf0iav8yx3o"]
+
+[ext_resource type="Script" uid="uid://bqikgecf8c5wg" path="res://e_learn_ed/widgets/fractal_art_sandbox/FractalArtSandboxEditor.gd" id="1_script"]
+
+[node name="FractalArtSandboxEditor" type="PanelContainer" unique_id=1055219244]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_script")
+widget_type = null
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1039819203]
+layout_mode = 2

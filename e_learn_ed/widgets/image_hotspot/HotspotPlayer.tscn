@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://7g16u15iw14f"]
+
+[ext_resource type="Script" uid="uid://bs14j4qesp00q" path="res://e_learn_ed/widgets/image_hotspot/HotspotPlayer.gd" id="1_hs_pl"]
+
+[node name="HotspotPlayer" type="VBoxContainer" unique_id=1369481565]
+script = ExtResource("1_hs_pl")

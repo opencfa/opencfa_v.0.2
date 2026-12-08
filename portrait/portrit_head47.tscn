@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bhc21m4x3k4sx"]
+
+[ext_resource type="PackedScene" uid="uid://q7blqrjvke5s" path="res://Limodel/portrait/por00001.glb" id="1_2bqrt"]
+[ext_resource type="Material" uid="uid://dchxj2flyym1r" path="res://portrait/portrit_head_47.material" id="2_2bqrt"]
+[ext_resource type="Script" uid="uid://clmsxd4j8bbkh" path="res://portrait/portrait_rotate.gd" id="3_fnq6u"]
+
+[node name="PortritHeda" type="Node3D" unique_id=1026205999]
+
+[node name="por00001" parent="." unique_id=47802849 instance=ExtResource("1_2bqrt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2250752, -1.1920929e-07, -4.387301)
+
+[node name="head" parent="por00001" index="0" unique_id=1131583856]
+transform = Transform3D(0.48804724, 0, -0.87281716, 0, 1, 0, 0.87281716, 0, 0.48804724, 0, 0, 0)
+material_override = ExtResource("2_2bqrt")
+script = ExtResource("3_fnq6u")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1719092058]
+transform = Transform3D(0.9499287, 0, 0.3124667, 0, 1, 0, -0.3124667, 0, 0.9499287, -0.62728024, 0.079165995, 3.653911)
+current = true
+fov = 36.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=499371397]
+transform = Transform3D(0.43332034, 0.6225217, -0.6516903, 0, 0.72310406, 0.6907391, 0.90124, -0.2993113, 0.3133357, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2090535718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30966187, -0.11672497, -5.9369297)
+
+[node name="OmniLight3D2" type="AreaLight3D" parent="." unique_id=693885652]
+transform = Transform3D(0.8049441, 0, 0.59335065, 0, 1, 0, -0.59335065, 0, 0.8049441, -3.1028147, 3.7113485, -0.3208561)
+light_color = Color(0.09545358, 0.1061093, 0.0617031, 1)
+light_energy = 0.676
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_size = 0.48
+light_negative = true
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 1.303
+shadow_transmittance_bias = -16.0
+shadow_opacity = 0.5
+shadow_blur = 3.333
+distance_fade_enabled = true
+distance_fade_begin = 372.36
+distance_fade_length = 547.86
+area_range = 4.597
+area_attenuation = -1.627
+area_size = Vector2(4.205, 4.205)
+
+[editable path="por00001"]

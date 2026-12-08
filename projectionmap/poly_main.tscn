@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bsvjfupaairq"]
+
+[ext_resource type="Script" uid="uid://cr4dbl5t6fubq" path="res://projectionmap/poly_main.gd" id="1_fvr6c"]
+[ext_resource type="Script" uid="uid://coxs5pbmacdsh" path="res://projectionmap/bg_texture.gd" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://drs3wya375uih" path="res://projectionmap/paint_canvas.gd" id="2_h2yge"]
+
+[node name="poly_main" type="Node2D" unique_id=2123930881]
+script = ExtResource("1_fvr6c")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1992698994]
+layer = -1
+
+[node name="BGTexture" type="TextureRect" parent="BackgroundLayer" unique_id=941197795]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+flip_h = true
+script = ExtResource("2_1bvp3")
+
+[node name="MappingContainer" type="Node2D" parent="." unique_id=1911161765]
+
+[node name="ForegroundLayer" type="CanvasLayer" parent="." unique_id=842709681]
+
+[node name="PaintCanvas" type="Control" parent="ForegroundLayer" unique_id=45263572]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_h2yge")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1103770982]
+layer = 2
+
+[node name="BrushDialog" type="FileDialog" parent="UILayer" unique_id=1051373070]
+oversampling_override = 1.0
+title = "Open a File"
+initial_position = 2
+size = Vector2i(600, 400)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
+
+[node name="TextureDialog" type="FileDialog" parent="UILayer" unique_id=1501329638]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+size = Vector2i(600, 400)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
+
+[node name="readMe" type="RichTextLabel" parent="." unique_id=1483009840]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 860.0
+offset_top = 235.0
+offset_right = 1080.0
+offset_bottom = 398.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+text = "A.S.Sajith
+Projection mapping tool  v. alpha 001
+Toggle drawmode to draw with the selected color and brush
+Edit strokes to edit strokes.
+To add a polygon select quad or triangle then press add shape
+To create a custom shape clic Build custom shape btn then left clck on canvas to add points, right click to close polygon. Then load texture to texture it. Redraw is not optimal. Need to load again for correct Uvs.s
+Toggle webcam to use webacm as background. Nit tested"
+
+[node name="readMe2" type="RichTextLabel" parent="." unique_id=1016228345]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 862.0
+offset_top = 431.0
+offset_right = 1082.0
+offset_bottom = 594.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+text = "Run this to run the camera server first. This is necessary to overcome the limitation of Godot in handling wecam feed directly. 
+tt@pop-os:~/Documents/pycamera$ python3 cam.py
+Streaming webcam to Godot at 127.0.0.1:4242...
+"

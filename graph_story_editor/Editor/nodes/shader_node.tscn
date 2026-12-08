@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://sln3f3lfnk0m"]
+
+[ext_resource type="Script" uid="uid://dhhdw7d3dm1aw" path="res://shader_node.gd" id="1_mf3ig"]
+
+[node name="ShaderNode" type="GraphNode" unique_id=556437763]
+custom_minimum_size = Vector2(250, 0)
+offset_right = 179.0
+offset_bottom = 155.0
+title = "Shader Effect"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = false
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("1_mf3ig")
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=2143230790]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MainVBox" unique_id=908181046]
+layout_mode = 2
+text = "Select Effect"
+
+[node name="EffectDropdown" type="OptionButton" parent="MainVBox" unique_id=338456585]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator" type="HSeparator" parent="MainVBox" unique_id=71153880]
+layout_mode = 2
+
+[node name="ParametersContainer" type="VBoxContainer" parent="MainVBox" unique_id=370995516]
+layout_mode = 2
+size_flags_vertical = 3

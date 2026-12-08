@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=4]
+
+[ext_resource type="Script" path="res://e_learn_ed/widgets/interactive_video/InteractiveVideoEditor.gd" id="1_iv_ed"]
+
+[node name="InteractiveVideoEditor" type="PanelContainer"]
+script = ExtResource("1_iv_ed")

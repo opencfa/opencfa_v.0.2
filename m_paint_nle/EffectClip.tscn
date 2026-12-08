@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cxon6uceli4du"]
+
+[ext_resource type="Script" uid="uid://ch2x8hwi2kvwm" path="res://effect_clip.gd" id="1_4vam6"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1317897360]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4vam6")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1322002680]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="VBox" unique_id=1636681004]
+layout_mode = 2
+
+[node name="FileName" type="Label" parent="VBox/TopRow" unique_id=932875471]
+layout_mode = 2
+text_overrun_behavior = 1
+
+[node name="BtnDelete" type="Button" parent="VBox/TopRow" unique_id=404062892]
+self_modulate = Color(1, 0.019607844, 0, 1)
+layout_mode = 2
+text = "X"
+
+[node name="Thumbnail" type="TextureRect" parent="VBox" unique_id=453412782]
+custom_minimum_size = Vector2(128, 72)
+layout_mode = 2
+expand_mode = 1
+
+[node name="DurationBox" type="SpinBox" parent="VBox" unique_id=470142003]
+layout_mode = 2
+step = 0.1
+suffix = "s"
+
+[node name="Dropdown" type="OptionButton" parent="VBox" unique_id=566949790]
+layout_mode = 2
+alignment = 1
+
+[node name="EffectDropdown" type="OptionButton" parent="VBox" unique_id=1580885988]
+layout_mode = 2
